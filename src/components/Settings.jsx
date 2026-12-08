@@ -1,0 +1,99 @@
+import { useEffect, useState } from 'react';
+import { DIFFICULTIES } from '../domain/progress.js';
+import { listVoices, speak, speechSupported } from '../domain/speech.js';
+
+export default function Settings({ state, dispatch }) {
+  const { settings } = state;
+  const [voices, setVoices] = useState(() => listVoices());
+  const [confirming, setConfirming] = useState(false);
+  const set = (patch) => dispatch({ type: 'SETTINGS_CHANGED', settings: patch });
+
+  useEffect(() => {
+    if (!speechSupported()) return undefined;
+    const update = () => setVoices(listVoices());
+    window.speechSynthesis.addEventListener('voiceschanged', update);
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', update);
+  }, []);
+
+  const sample = (patch = {}) =>
+    speak('Develop the knight to its best square. It guards the centre and clears the way to castle.', {
+      ...settings, ...patch, enabled: true, interrupt: true,
+    });
+
+  return (
+    <main className="screen">
+      <header className="topbar"><h1 className="brand">Settings</h1></header>
+
+      <h3 className="section-title">Difficulty</h3>
+      <div className="choices">
+        {Object.entries(DIFFICULTIES).map(([id, d]) => (
+          <button
+            key={id}
+            className={state.difficulty === id ? 'choice selected' : 'choice'}
+            onClick={() => dispatch({ type: 'DIFFICULTY_SET', difficulty: id })}
+          >
+            <strong>{d.label}</strong>
+            <span>{d.blurb}</span>
+          </button>
+        ))}
+      </div>
+
+      <h3 className="section-title">Coach voice</h3>
+      <div className="card form">
+        <label className="toggle">
+          <input type="checkbox" checked={settings.voice} onChange={(e) => set({ voice: e.target.checked })} />
+          Spoken coaching
+        </label>
+        {!speechSupported() && <p className="muted small">This browser has no built-in speech. Text coaching still works.</p>}
+        {voices.length > 0 && (
+          <label className="field">
+            Voice
+            <select
+              value={settings.voiceURI ?? ''}
+              onChange={(e) => {
+                set({ voiceURI: e.target.value || null });
+                sample({ voiceURI: e.target.value || null });
+              }}
+            >
+              <option value="">Best available</option>
+              {voices.map((v) => (
+                <option key={v.voiceURI} value={v.voiceURI}>{v.name} ({v.lang})</option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label className="field">
+          Speed: {settings.rate.toFixed(1)}×
+          <input
+            type="range" min="0.7" max="1.5" step="0.1" value={settings.rate}
+            onChange={(e) => set({ rate: Number(e.target.value) })}
+            onPointerUp={(e) => sample({ rate: Number(e.currentTarget.value) })}
+          />
+        </label>
+        <button className="btn" onClick={() => sample()}>Play a sample</button>
+        <label className="toggle">
+          <input type="checkbox" checked={settings.sfx} onChange={(e) => set({ sfx: e.target.checked })} />
+          Sound effects
+        </label>
+      </div>
+
+      <h3 className="section-title">Progress</h3>
+      <div className="card form">
+        <label className="toggle">
+          <input type="checkbox" checked={settings.unlockAll} onChange={(e) => set({ unlockAll: e.target.checked })} />
+          Unlock every course (skip the quest order)
+        </label>
+        {confirming ? (
+          <div className="confirm">
+            <span>Erase all XP, stars and achievements?</span>
+            <button className="btn danger" onClick={() => { dispatch({ type: 'RESET' }); setConfirming(false); }}>Erase</button>
+            <button className="btn" onClick={() => setConfirming(false)}>Cancel</button>
+          </div>
+        ) : (
+          <button className="btn" onClick={() => setConfirming(true)}>Reset progress</button>
+        )}
+        <p className="muted small">Progress is saved on this device only.</p>
+      </div>
+    </main>
+  );
+}
