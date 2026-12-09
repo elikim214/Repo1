@@ -6,7 +6,7 @@ import { PlayerBadge, Bar, STAGE_LABEL } from './bits.jsx';
 
 export default function Home({ state, nav }) {
   const now = Date.now();
-  const step = nextStep(state, COURSES);
+  const step = nextStep(state, COURSES, { courseId: state.lastCourse });
   const due = dueReviews(state, COURSES, now);
   const quests = dailyQuests(state, dayOf(now), due.length > 0 || state.daily.reviews > 0);
   const families = [...new Set(COURSES.map((c) => c.family))];

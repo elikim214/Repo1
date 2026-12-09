@@ -78,13 +78,18 @@ export default function Trainer({ session, state, dispatch, nav }) {
     if (mode === 'learn') return [{ label: 'Now drill it', primary: true, run: () => nav.startSession({ mode: 'drill', queue: [single] }) }, toCourse];
     if (mode === 'drill') return [{ label: 'Take the memory test', primary: true, run: () => nav.startSession({ mode: 'test', queue: [single] }) }, toCourse];
     if (mode === 'review' && !isLast) return [{ label: 'Next review', primary: true, run: () => { setResult(null); setQi(qi + 1); setAttemptNo(attemptNo + 1); } }];
-    if (mode === 'test') {
-      const step = nextStep(state, COURSES);
+    if (mode === 'test' || isRun) {
+      // Stay in this quest: its next unfinished line, then its boss challenges, and only then the campaign.
+      const step = nextStep(state, COURSES, { courseId: course.id, afterLineId: line.id });
+      const startStep = (st) => nav.startSession({ mode: st.stage, queue: [{ courseId: st.course.id, lineId: st.line.id }] });
+      const runAll = (m) => nav.startSession({ mode: m, courseId: course.id, queue: course.lines.map((l) => ({ courseId: course.id, lineId: l.id })).sort(() => Math.random() - 0.5) });
+      if (step?.course.id === course.id) {
+        return [{ label: `Next: ${STAGE_LABEL[step.stage]} · ${step.line.name}`, primary: true, run: () => startStep(step) }, toCourse];
+      }
+      if (!state.crowns[course.id]) return [{ label: 'Enter the Gauntlet', primary: true, run: () => runAll('gauntlet') }, toCourse];
+      if (!state.blitz[course.id]) return [{ label: 'Final challenge: Blitz Finale', primary: true, run: () => runAll('blitz') }, toCourse];
       if (step) {
-        return [
-          { label: `Next: ${STAGE_LABEL[step.stage]} · ${step.line.name}`, primary: true, run: () => nav.startSession({ mode: step.stage, queue: [{ courseId: step.course.id, lineId: step.line.id }] }) },
-          toCourse,
-        ];
+        return [{ label: `Next quest: ${step.course.title}`, primary: true, run: () => startStep(step) }, toCourse];
       }
     }
     return [{ label: 'Back to quests', primary: true, run: () => nav.go({ name: 'home' }) }, toCourse];

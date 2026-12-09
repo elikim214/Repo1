@@ -65,6 +65,23 @@ describe('unlocking', () => {
     expect(courseUnlocked(s, courses[1], courses)).toBe(true);
   });
 
+  it('nextStep stays in the quest being played and moves to the line after the current one', () => {
+    const three = [
+      { id: 'a', side: 'white', requires: [], lines: [{ id: 'a1' }, { id: 'a2' }] },
+      { id: 'c', side: 'white', requires: [], lines: [{ id: 'c1' }, { id: 'c2' }, { id: 'c3' }] },
+    ];
+    const run = (s, lineId) => ['learn', 'drill', 'test'].reduce((acc, stage) => reduce(acc, { type: 'STAGE_PASSED', lineId, stage, now: T0 }, three), s);
+    let s = run(initialState(), 'c2');
+    expect(s.lastCourse).toBe('c');
+    // campaign order alone would send the player back to course a
+    expect(nextStep(s, three)).toMatchObject({ course: { id: 'a' }, line: { id: 'a1' } });
+    expect(nextStep(s, three, { courseId: 'c', afterLineId: 'c2' })).toMatchObject({ course: { id: 'c' }, line: { id: 'c3' } });
+    s = run(s, 'c3');
+    expect(nextStep(s, three, { courseId: 'c', afterLineId: 'c3' })).toMatchObject({ course: { id: 'c' }, line: { id: 'c1' } });
+    s = run(s, 'c1');
+    expect(nextStep(s, three, { courseId: 'c', afterLineId: 'c1' })).toMatchObject({ course: { id: 'a' } });
+  });
+
   it('an unlock code opens everything, a wrong code does nothing', () => {
     const wrong = reduce(initialState(), { type: 'CODE_REDEEMED', code: 'opensesame' });
     expect(courseUnlocked(wrong, courses[1], courses)).toBe(false);

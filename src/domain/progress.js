@@ -30,6 +30,7 @@ export const initialState = () => ({
   lines: {},
   crowns: {},
   blitz: {},
+  lastCourse: null,
   streak: { count: 0, lastDay: null },
   daily: { day: null, xp: 0, stages: 0, flawless: 0, reviews: 0, done: [] },
   achievements: {},
@@ -69,11 +70,20 @@ export function courseUnlocked(state, course, courses) {
 }
 export const stageUnlocked = (state, lineId, stage) => lineStars(state, lineId) >= STAGES.indexOf(stage);
 
-/** The next thing the campaign wants the player to do. */
-export function nextStep(state, courses) {
-  for (const course of courses) {
-    if (!courseUnlocked(state, course, courses) || courseComplete(state, course)) continue;
-    const line = course.lines.find((l) => lineStars(state, l.id) < 3);
+/**
+ * The next thing the player should do. Stays inside `courseId` (the quest
+ * being played) while it has unfinished lines, moving on to the line after
+ * `afterLineId`; only then falls back to the campaign order.
+ */
+export function nextStep(state, courses, { courseId = null, afterLineId = null } = {}) {
+  const todo = (course) => courseUnlocked(state, course, courses) && !courseComplete(state, course);
+  const current = courses.find((c) => c.id === courseId);
+  const ordered = current && todo(current) ? [current, ...courses.filter((c) => c !== current)] : courses;
+  for (const course of ordered) {
+    if (!todo(course)) continue;
+    const start = course === current ? course.lines.findIndex((l) => l.id === afterLineId) + 1 : 0;
+    const rotated = [...course.lines.slice(start), ...course.lines.slice(0, start)];
+    const line = rotated.find((l) => lineStars(state, l.id) < 3);
     return { course, line, stage: STAGES[lineStars(state, line.id)] };
   }
   return null;
@@ -200,6 +210,7 @@ export function reduce(state, event, courses = []) {
       s = {
         ...s,
         xp: s.xp + xp,
+        lastCourse: courses.find((c) => c.lines.some((l) => l.id === lineId))?.id ?? s.lastCourse,
         lines: { ...s.lines, [lineId]: { stars: Math.max(prev.stars, starFor), runs: prev.runs + 1, srs } },
         daily: {
           ...s.daily,
