@@ -43,6 +43,7 @@ export default {
   notes: {
     d4: {
       tag: 'center',
+      hint: 'Nothing stands in the centre yet. Claim it with a pawn, choosing the one that is already protected from behind.',
       why: 'Put a pawn in the centre. It claims space, controls e5 and c5, and opens lines for your queen and dark-squared bishop.',
       alt: { e4: "A fine first move, but this course is about the Queen's Gambit, which starts with d4." },
     },
@@ -52,6 +53,7 @@ export default {
     },
     'd4 d5 c4': {
       tag: 'center',
+      hint: 'Black has matched you in the centre. Attack that pawn from the flank with a pawn, so Black must give ground or spend moves defending.',
       why: "The Queen's Gambit. You attack the d5 pawn from the side, asking Black either to give up the centre or to spend moves defending it.",
       alt: { Nf3: 'A solid developing move, and c4 can follow next. We play c4 at once to pressure d5 immediately.' },
       wrong: {
@@ -64,6 +66,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3': {
       tag: 'development',
+      hint: 'Black has propped up the centre pawn and shut in a bishop to do it. Develop a queenside piece that adds a second attacker to that pawn.',
       why: 'Develop the knight to its natural square. It adds a second attacker on d5 and supports a later e4 push.',
       deep: "Black's shut-in bishop on c8 is the theme of the whole opening. Many of your decisions come down to keeping that bishop bad for as long as possible.",
       alt: { Nf3: 'Just as good, and the two moves usually reach the same positions. We start with the queenside knight to pressure d5 at once.' },
@@ -74,6 +77,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5': {
       tag: 'development',
+      hint: "Black's centre pawn now relies on the knight on f6. Do not attack the pawn, tie down its guard, and get a piece outside your pawn chain while you can.",
       why: 'Pin the knight that defends d5. Your bishop also gets outside the pawn chain before you play e3, so it will not be locked in.',
       deep: 'Attack the defender. You are not threatening d5 directly, but every piece that guards it is now under strain.',
       alt: {
@@ -89,6 +93,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3': {
       tag: 'development',
+      hint: 'Black has broken the pin. Support your centre and protect your flank pawn with one pawn move, which also lets your last bishop out.',
       why: 'Support d4, protect c4, and open the diagonal for your last bishop. Your dark-squared bishop is already outside the chain, so nothing is locked in.',
       alt: { Nf3: 'Also natural, and it reaches the same position after e3 next move.' },
     },
@@ -98,6 +103,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3': {
       tag: 'development',
+      hint: "Black's king is safe and Black will look for a freeing pawn break on e5. Bring out the kingside piece that guards your centre and watches that square.",
       why: 'Bring out the kingside knight. It guards d4 and watches the e5 square, which Black would love to use for a freeing pawn break.',
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7': {
@@ -106,6 +112,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1': {
       tag: 'plan',
+      hint: 'If you develop your last bishop now, Black captures and makes you move it twice. Find a useful waiting move on the file that is likely to open.',
       why: 'Put the rook on the c-file before it opens. It discourages Black from playing ...c5, because the file would open in front of your rook.',
       deep: 'This is a fight for one tempo. If your bishop moves to d3 now, Black takes on c4 and you have spent two moves recapturing. So you make a useful waiting move first.',
       alt: {
@@ -119,6 +126,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3': {
       tag: 'development',
+      hint: "You have run out of useful waiting moves and your king still needs a home. Develop your last minor piece on the diagonal that points at Black's king.",
       why: 'Time to develop the bishop to its best diagonal, pointing at h7. You have run out of better waiting moves and need to castle.',
       wrong: {
         c5: 'Pushing past takes all the pressure off d5. Black is then free to prepare the e5 break, and your advanced pawn becomes a target for ...b6.',
@@ -130,6 +138,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4': {
       tag: 'development',
+      hint: 'Black gave up the centre pawn just to gain a move. Simply take the pawn back; you now have more pawns in the centre.',
       why: 'Take the pawn back. Your bishop is active on c4, and with the d5 pawn gone you have a clear majority in the centre.',
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5': {
@@ -138,6 +147,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7': {
       tag: 'plan',
+      hint: "Black's knight jump has left one of your pieces attacked twice. Do not retreat: make the trade that removes Black's good piece and leaves the bad one.",
       why: 'Trade the bishops. Yours was attacked twice, and exchanging it for Black\'s good bishop leaves Black with the bad one on c8.',
       deep: 'When you trade, look at what stays on the board. Black keeps the bishop that is stuck behind its own pawns, and that suits you.',
       wrong: {
@@ -150,6 +160,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3 dxc4 Bxc4 Nd5 Bxe7 Qxe7 O-O': {
       tag: 'king-safety',
+      hint: 'You have more space and Black is about to simplify. Before anything else, put your king somewhere safe and bring your last heavy piece into play.',
       why: 'Castle. You have more space, safer development and the better bishop. Black will trade knights on c3 and push to e5, so prepare with the queen on c2 and the bishop back on b3.',
       deep: 'You did not win anything by force, and that is normal. A small, lasting edge in space and piece quality is what this opening gives a patient player.',
       alt: { Ne4: 'A famous alternative that dodges the knight trade to keep more pieces on. Castling is simpler and just as sound.' },
@@ -162,6 +173,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3': {
       tag: 'development',
+      hint: "Black's centre pawn looks free to win, but it is poisoned: a pin against the queen is not absolute. Leave it alone and keep building your centre.",
       why: 'Calmly support your centre and open the bishop on f1. You keep building and do not go pawn hunting on d5.',
       deep: 'A pin on the queen is not absolute: the pinned piece can still move if Black gets more than a queen back. Before you cash in on a pin, check what happens when the pinned piece moves anyway.',
       alt: {
@@ -175,6 +187,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3': {
       tag: 'development',
+      hint: 'Black has opened a path for the queen to swing out to the flank. You know how to meet that, so keep developing: guard your centre and get nearer to king safety.',
       why: 'Develop the knight, guard d4 and get closer to castling. You allow the queen sortie because you know how to meet it.',
       alt: { cxd5: 'Trading on d5 now stops the queen raid before it starts. It is a good practical choice, but we want you to learn the main line.' },
     },
@@ -184,6 +197,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2': {
       tag: 'defense',
+      hint: "Black's queen eyes two loose pieces of yours, and a jump into e4 would hit both. Find one quiet retreat that covers that square and your flank pawn.",
       why: 'Step back to stop the knight jump to e4 and to cover c4. Now if Black takes on c4, your knight recaptures and hits the queen.',
       deep: 'Black has two loose targets in mind, the knight on c3 and the bishop on g5. One quiet retreat that covers the key squares answers both threats.',
       alt: { cxd5: 'The other main line. It is equally good, but leads to sharper play after Black recaptures with the knight.' },
@@ -197,6 +211,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4 Qc2': {
       tag: 'defense',
+      hint: "Your pinned piece on c3 is now attacked twice and defended once. Add a defender, ideally one that also looks toward Black's king.",
       why: 'Defend the knight a second time. If Black trades on c3 you recapture cleanly, and the queen also takes aim at h7.',
       wrong: {
         Bd3: 'The knight on c3 is attacked twice and defended once. Black takes it with the bishop and then wins the c3 pawn with the queen.',
@@ -208,6 +223,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 c6 Nf3 Qa5 Nd2 Bb4 Qc2 O-O Be2': {
       tag: 'development',
+      hint: 'Your last kingside piece must come out, but the active square walks into a pawn capture that wins material. Choose the modest square, where no pawn can hit it.',
       why: 'Develop to the modest square and get ready to castle. All of Black\'s tricks are covered, and if Black takes on c4 you trade on f6 and recapture with the knight, hitting the queen.',
       deep: 'The active square is not always the right one. A bishop on e2 cannot be hit by a pawn fork, and here safety matters more than a pretty diagonal.',
       wrong: {
@@ -222,6 +238,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4': {
       tag: 'plan',
+      hint: "A pawn is attacking your pinning piece. There is no need to trade it off yet: step back and keep the pressure on the guard of Black's centre.",
       why: 'Step back and keep the pressure on the knight that guards d5. There is no reason to give up the bishop yet.',
       alt: { Bxf6: 'Taking the knight is a serious system that gives up the bishop pair to speed up your play against d5. We keep the bishop.' },
       wrong: {
@@ -234,6 +251,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4 O-O Nf3': {
       tag: 'development',
+      hint: 'Your kingside is still undeveloped. Bring out the piece that guards your centre pawn, so the rest can follow and your king can get safe.',
       why: 'Develop your last knight, guard d4 and prepare to bring out the bishop and castle.',
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4 O-O Nf3 b6': {
@@ -242,6 +260,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4 O-O Nf3 b6 cxd5': {
       tag: 'structure',
+      hint: 'Black is about to put the bishop on the long diagonal. Change the pawn structure right now, so that a black pawn ends up blocking that diagonal.',
       why: 'Trade pawns now, before the bishop reaches b7. If Black ends up with a pawn on d5, that pawn will block the very diagonal the bishop wanted.',
       deep: 'Good timing means making a move at the moment it annoys the opponent most. One move later Black could recapture with the bishop and keep the diagonal open.',
       alt: {
@@ -255,6 +274,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4 O-O Nf3 b6 cxd5 Nxd5 Bxe7': {
       tag: 'plan',
+      hint: "Black's recapture has uncovered an attack on your piece at the edge. Retreating achieves nothing; exchange it and pull Black's queen off her home square.",
       why: 'Trade the bishops. Your bishop was attacked, and the exchange pulls the black queen to e7, away from the defence of the queenside.',
       wrong: {
         Bg3: 'Keeping the bishops looks ambitious, but the bishop has nothing to attack on g3. Black trades knights on c3, develops the bishop to b7 and breaks with the c-pawn with an easy game.',
@@ -266,6 +286,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4 O-O Nf3 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5': {
       tag: 'structure',
+      hint: 'Black still hopes to keep the long diagonal clear. Make one more exchange in the centre, so that a black pawn has to settle on that diagonal for good.',
       why: 'Take the knight so that Black must recapture with the pawn. That fixes a black pawn on d5 and closes the long diagonal after all.',
       deep: 'You have traded two pairs of minor pieces to get one permanent feature: a fixed pawn on d5 that you can attack for the rest of the game.',
     },
@@ -275,6 +296,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 h6 Bh4 O-O Nf3 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1': {
       tag: 'plan',
+      hint: 'The trades have left you a half-open file with a backward black pawn on it. Take that file with a heavy piece before you finish developing.',
       why: 'Seize the half-open c-file and aim at the backward c7 pawn. Next come the bishop to e2 and castling. If Black pushes the c-pawn, you trade on c5 and attack the hanging pawns.',
       deep: 'Black usually gets pawns side by side on c5 and d5. They control a lot of squares, but nothing protects them, so you put your rooks on the c-file and d-file and lean on them.',
       alt: {
@@ -294,6 +316,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5': {
       tag: 'structure',
+      hint: "Black is hitting your centre and will accept a weakness for activity. Trade pawns in the middle so that Black's centre pawn loses its pawn support.",
       why: 'Trade on d5 first. When Black recaptures with the e-pawn, the d5 pawn can no longer be supported by a pawn on e6 and will become isolated.',
       alt: { Nf3: 'A good developing move that keeps the same ideas. Trading at once is the most direct way to get the structure you want.' },
       wrong: {
@@ -306,6 +329,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3': {
       tag: 'development',
+      hint: 'Do not grab the flank pawn yet: Black would push forward with tempo. Develop a kingside piece that adds a guard to your own centre pawn.',
       why: 'Develop and add a guard to d4. You will capture on c5 later, at a moment when it costs Black a tempo.',
       deep: 'Wait to take on c5 until the bishop on f8 has moved. Then Black must spend a second bishop move to recapture, and you have gained time.',
       wrong: {
@@ -318,6 +342,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3': {
       tag: 'plan',
+      hint: "Black's centre pawn is isolated. Prepare to aim a piece at it along the long diagonal, from a spot where nothing can bother it.",
       why: 'Prepare to put your bishop on g2. From there it stares straight down the long diagonal at the d5 pawn.',
       deep: 'Against an isolated pawn, first blockade or pressure it, then pile up. A bishop on the long diagonal attacks the pawn from a square where nothing can bother it.',
       alt: { e3: 'A solid setup that is perfectly fine. The fianchetto is more ambitious because the bishop attacks d5 directly.' },
@@ -328,6 +353,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2': {
       tag: 'development',
+      hint: 'Your last pawn move opened a new home on the long diagonal. Occupy it: the isolated pawn becomes a target and your king gets a shelter.',
       why: 'Complete the fianchetto. The bishop bears down on d5 and your king gets a solid shelter for castling.',
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7': {
@@ -336,6 +362,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O': {
       tag: 'king-safety',
+      hint: 'Your kingside pieces are out and a shelter is ready, but your king is still in the middle. Put it away before the fight over the isolated pawn starts.',
       why: 'Castle. Your king is safe behind the bishop, and the rook is free to come to the centre.',
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O': {
@@ -344,6 +371,7 @@ export default {
     },
     'd4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5': {
       tag: 'plan',
+      hint: "The fight is all about Black's isolated pawn. Do not hit the pawn head on: bring out your last minor piece to bother the knight that defends it.",
       why: 'Attack the knight that defends d5. Next you take on c5, put a rook on c1, and keep piling up on the isolated pawn while Black has to stay active to hold it.',
       deep: 'The same idea as in the main lines: do not attack the weak pawn head on, attack the pieces that defend it.',
       alt: { dxc5: 'Taking at once is the other main move, and Black has already moved the bishop so it gains the tempo. We develop the last minor piece first.' },
@@ -359,6 +387,7 @@ export default {
     },
     'd4 d5 c4 e5 dxe5': {
       tag: 'material',
+      hint: 'Black is offering a pawn to disrupt your centre. Black has no quick way to win it back, so accept the gift.',
       why: 'Take the pawn. Black has no good way to win it back quickly, and you can return it later if you need time.',
       wrong: {
         e3: 'This lets Black off the hook. Black trades on d4 and both black bishops come out freely, with a level game and no pawn to show for it.',
@@ -370,6 +399,7 @@ export default {
     },
     'd4 d5 c4 e5 dxe5 d4 Nf3': {
       tag: 'development',
+      hint: "Black's advanced pawn is a wedge, and the obvious pawn move against it walks into a famous trap. Develop a piece that attacks the wedge and guards your extra pawn.",
       why: 'Develop and attack the d4 pawn. The knight also guards your extra pawn on e5 and prepares a kingside fianchetto.',
       deep: 'When an enemy pawn is wedged in your position, do not rush to push it out. Develop around it first and attack it with pieces.',
       wrong: {
@@ -382,6 +412,7 @@ export default {
     },
     'd4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3': {
       tag: 'plan',
+      hint: "The wedge pawn spoils the usual diagonal for your kingside bishop. Prepare it a different home, on the long diagonal aimed at Black's queenside.",
       why: 'Fianchetto the bishop. On g2 it is untouched by the d4 wedge and points down the long diagonal at the queenside, where Black plans to castle.',
       alt: {
         Nbd2: 'A good move that we play next anyway.',
@@ -394,6 +425,7 @@ export default {
     },
     'd4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Be6 Nbd2': {
       tag: 'defense',
+      hint: "Black's bishop is attacking your pawn on c4. Defend it with a developing move, remembering that the wedge pawn takes away the usual square.",
       why: 'Defend c4 with a developing move. The knight goes to d2 because the d4 pawn controls c3, and from d2 it can later jump to b3 to attack that pawn.',
       wrong: {
         Bg2: 'This leaves c4 unprotected. The black bishop takes it, your extra pawn is gone, and Black still has the wedge on d4.',
@@ -405,6 +437,7 @@ export default {
     },
     'd4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Be6 Nbd2 Qd7 Bg2': {
       tag: 'development',
+      hint: "Black is lining up on the queenside and plans to put the king there. Finish the setup you prepared, so a piece points down the long diagonal at that king's new home.",
       why: 'Finish the fianchetto. The bishop aims at b7, right in front of where the black king is about to live.',
     },
     'd4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Be6 Nbd2 Qd7 Bg2 O-O-O': {
@@ -413,6 +446,7 @@ export default {
     },
     'd4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Be6 Nbd2 Qd7 Bg2 O-O-O O-O': {
       tag: 'king-safety',
+      hint: "Black's king has gone to the queenside and a pawn storm against yours is coming. You are a pawn up: get your king safe now, then attack on the other wing.",
       why: 'Castle. You are a pawn up with a safe king. Now attack on the queenside with the a-pawn and b-pawn and the queen on a4, where your bishop on g2 already points.',
       deep: 'With kings castled on opposite sides, speed decides. Your attack has a ready-made target and an open diagonal, while Black still has to win back a pawn.',
     },
