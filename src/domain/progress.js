@@ -8,7 +8,7 @@ export const STAGES = ['learn', 'drill', 'test'];
 export const SRS_STEPS = [1, 3, 7, 14, 30, 60];
 
 export const DIFFICULTIES = {
-  beginner: { label: 'Beginner', blurb: 'Full explanations, generous hints, 3 lives in tests.', lives: 3, hintAfter: 1, xp: 1, deep: false },
+  beginner: { label: 'Beginner', blurb: 'Full explanations, hints offered after one slip, 3 lives in tests.', lives: 3, hintAfter: 1, xp: 1, deep: false },
   club: { label: 'Club player', blurb: "Adds master's insights. Fewer hints, 2 lives in tests.", lives: 2, hintAfter: 2, xp: 1.25, deep: true },
   master: { label: 'Aspiring master', blurb: 'Every insight, minimal help, 1 life in tests.', lives: 1, hintAfter: 3, xp: 1.5, deep: true },
 };

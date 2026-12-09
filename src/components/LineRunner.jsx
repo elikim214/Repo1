@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import { Chessboard } from 'react-chessboard';
-import { TAGS } from '../domain/course.js';
+import { TAGS, TAG_HINTS } from '../domain/course.js';
 import { sanToWords, speak, stopSpeaking, speechSupported } from '../domain/speech.js';
 import { explainWrongMove } from '../domain/feedback.js';
 import { playSfx } from '../audio/sfx.js';
@@ -64,12 +64,17 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
   const myTurn = !!current?.isPlayer && !over;
   const voice = { enabled: settings.voice, rate: settings.rate, voiceURI: settings.voiceURI };
 
-  const revealed =
-    mode === 'learn' ||
-    hintLevel >= 2 ||
-    (mode === 'drill' && wrongHere >= diff.hintAfter) ||
-    (usesLives && wrongHere >= 2);
-  const showPiece = revealed || hintLevel >= 1 || (mode === 'drill' && wrongHere >= 1);
+  // Hint ladder: 1 = the idea, 2 = which piece, 3 = the move. Mistakes in a drill climb it automatically.
+  const autoLevel = mode === 'drill' ? Math.max(0, Math.min(3, wrongHere - (diff.hintAfter - 1))) : 0;
+  const level = Math.max(hintLevel, autoLevel);
+  const revealed = mode === 'learn' || level >= 3 || (usesLives && wrongHere >= 2);
+  const showPiece = revealed || level >= 2;
+  const showIdea = myTurn && !revealed && level >= 1;
+  const idea = current?.isPlayer ? current.note.hint ?? TAG_HINTS[current.note.tag] : null;
+
+  useEffect(() => {
+    if (showIdea) speak(`Hint. ${idea}`, voice);
+  }, [showIdea, ply]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { onProgress?.({ ply, total: plies.length, lives }); }, [ply, lives]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -150,10 +155,16 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
     setSelected(piece && piece.color === current.color ? square : null);
   }
 
-  function useHint() {
+  function nextHint() {
+    const next = level + 1;
     playSfx('hint', settings.sfx);
-    if (hintLevel + 1 >= 2) setMistakes(mistakes + 1);
-    setHintLevel(hintLevel + 1);
+    stopSpeaking();
+    if (next === 2) speak('This is the piece to move.', voice);
+    if (next >= 3) {
+      setMistakes(mistakes + 1);
+      speak(`${sanToWords(current.san)}. ${current.note.why}`, voice);
+    }
+    setHintLevel(next);
   }
 
   const squareStyles = useMemo(() => {
@@ -227,11 +238,19 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
         )}
         {myTurn && !revealed && (
           <div className="coach-card prompt">
-            <div className="coach-head"><span className="coach-who">Your move</span></div>
-            <p>{mode === 'drill' ? 'Play the move you learned. Ask for a hint if you are stuck.' : 'Play it from memory. No hints here.'}</p>
+            <div className="coach-head">
+              <span className="coach-who">Your move</span>
+              {showIdea && <span className="chip">{TAGS[current.note.tag]}</span>}
+            </div>
+            {showIdea ? (
+              <p className="idea"><strong>The idea.</strong> {idea}</p>
+            ) : (
+              <p>{mode === 'drill' ? 'Play the move you learned. Ask for a hint if you are stuck.' : 'Play it from memory. No hints here.'}</p>
+            )}
+            {showPiece && <p className="muted small">The piece to move is highlighted on the board.</p>}
             {mode === 'drill' && (
-              <button className="btn small" onClick={useHint}>
-                {hintLevel === 0 ? 'Hint: which piece?' : 'Show me the move'}
+              <button className="btn small" onClick={nextHint}>
+                {['Hint: what is the idea?', 'Hint: which piece?', 'Show me the move'][level]}
               </button>
             )}
           </div>

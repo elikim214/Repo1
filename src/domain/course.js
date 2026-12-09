@@ -16,6 +16,22 @@ export const TAGS = {
   plan: 'Long-term plan',
 };
 
+/** Fallback strategy clue per theme, used when a move has no authored hint. */
+export const TAG_HINTS = {
+  center: 'Think about the centre. Which move claims or challenges the central squares?',
+  development: 'One of your pieces is still waiting at home. Bring it to a square where it does some work.',
+  'king-safety': 'Look at your king. Is it as safe as it could be?',
+  tempo: 'Find a move that improves your position and forces the opponent to react.',
+  tactic: 'There is a tactic here. Look for loose pieces, pins and pieces doing two jobs.',
+  trap: 'The opponent has just made a mistake. Look for the forcing move that punishes it.',
+  structure: 'Think about the pawns. Which pawn move or capture leaves you with the healthier structure?',
+  space: 'You can gain room here. Which advance takes useful squares away from the opponent?',
+  attack: 'Your pieces are aimed at the enemy king. Find the move that adds to the pressure.',
+  defense: 'Ask what the opponent is threatening, and stop it before it happens.',
+  material: 'Something can be won here. Check every capture.',
+  plan: 'No fireworks needed. Improve the piece that is doing the least.',
+};
+
 const PIECE_NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 export const pieceName = (p) => PIECE_NAMES[p] ?? 'piece';
 
@@ -65,3 +81,15 @@ export function buildCourse(course) {
 
 /** Position identity ignoring move counters. */
 export const positionKey = (fen) => fen.split(' ').slice(0, 4).join(' ');
+
+/**
+ * A strategy hint must describe the idea without naming the move. Returns the
+ * word that gives it away, or null if the hint is safe.
+ */
+export function hintLeak(ply) {
+  const text = (ply.note?.hint ?? '').toLowerCase();
+  const banned = [ply.to, ply.from, 'castl'];
+  if (ply.piece !== 'p' && ply.piece !== 'k') banned.push(pieceName(ply.piece));
+  if (ply.san.length > 2) banned.push(ply.san.replace(/[+#]/g, '').toLowerCase());
+  return banned.find((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[-+]/g, '\\$&')}`).test(text)) ?? null;
+}

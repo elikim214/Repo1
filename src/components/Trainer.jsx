@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { COURSES, courseById, lineById } from '../content/courses/index.js';
 import { DIFFICULTIES, nextStep, lineStars, levelProgress } from '../domain/progress.js';
-import { speak } from '../domain/speech.js';
+import { speak, stopSpeaking } from '../domain/speech.js';
 import { playSfx } from '../audio/sfx.js';
 import LineRunner from './LineRunner.jsx';
 import { Stars, Bar, STAGE_LABEL } from './bits.jsx';
@@ -92,6 +92,24 @@ export default function Trainer({ session, state, dispatch, nav }) {
             {isQueue ? ` ${qi + 1}/${queue.length}` : ''}
           </div>
           <strong>{hideName ? 'Which line will it be?' : line.name}</strong>
+        </div>
+        <div className="voice-controls">
+          {state.settings.voice && (
+            <button className="btn small" onClick={stopSpeaking} title="Stop the coach talking and carry on">
+              Skip <span aria-hidden="true">⏭</span>
+            </button>
+          )}
+          <button
+            className="btn small"
+            aria-label={state.settings.voice ? 'Turn the voice off' : 'Turn the voice on'}
+            title={state.settings.voice ? 'Turn the voice off' : 'Turn the voice on'}
+            onClick={() => {
+              stopSpeaking();
+              dispatch({ type: 'SETTINGS_CHANGED', settings: { voice: !state.settings.voice } });
+            }}
+          >
+            <span aria-hidden="true">{state.settings.voice ? '🔊' : '🔇'}</span>
+          </button>
         </div>
         {usesLives && (
           <div className="lives" aria-label={`${progress.lives} lives left`}>
