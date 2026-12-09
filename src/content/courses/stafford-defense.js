@@ -30,6 +30,7 @@ export default {
     e4: {
       tag: 'center',
       why: 'Put a pawn in the centre. It claims space and opens lines for your queen and light-squared bishop.',
+      hint: 'Nobody has touched the centre yet. Claim it with a pawn, and open lines for two of your pieces at the same time.',
     },
     'e4 e5': {
       tag: 'center',
@@ -38,6 +39,7 @@ export default {
     'e4 e5 Nf3': {
       tag: 'development',
       why: 'Develop the knight and attack the pawn on e5. Black has to respond to the threat.',
+      hint: "Black's centre pawn has no defender yet. Develop a kingside piece so that it attacks that pawn.",
     },
     'e4 e5 Nf3 Nf6': {
       tag: 'development',
@@ -46,6 +48,7 @@ export default {
     'e4 e5 Nf3 Nf6 Nxe5': {
       tag: 'material',
       why: 'Take the pawn. Your knight is safe on e5, and if Black takes on e4 at once, your queen comes to e2 and wins material.',
+      hint: 'Black ignored your threat and counterattacked instead. The pawn you were attacking is still undefended. Take what is offered.',
       alt: {
         Nc3: 'A solid move that defends e4 and avoids the gambit. Taking the pawn is the critical test, so we take it.',
       },
@@ -57,6 +60,7 @@ export default {
     [P.replace(' dxc6', '')]: {
       tag: 'material',
       why: 'Trade knights. You keep the extra pawn, and Black has to recapture with a pawn and damage the queenside structure.',
+      hint: 'Black offers a trade and stays a pawn down. When you are ahead in material, exchanges help you. Do not retreat.',
       deep: 'When you are ahead in material, trades help you. Each exchange leaves the opponent with fewer pieces to attack with, and the extra pawn grows in value.',
       wrong: {
         Nf3: 'Retreating hands the pawn back. Black takes on e4 and has a free, equal game.',
@@ -69,6 +73,7 @@ export default {
     [`${P} d3`]: {
       tag: 'defense',
       why: 'Defend the e4 pawn with a pawn. It is modest, but it gives Black nothing to attack, and your dark-squared bishop can now develop.',
+      hint: "Your centre pawn is attacked. Defend it in the most solid way, with a pawn, and do not be tempted to chase Black's knight.",
       deep: 'Against a gambit, do not try to punish it, just stay solid. The player who gave up material has to prove something. You only have to finish developing.',
       alt: {
         Nc3: 'Also a good way to defend e4. It needs an exact follow-up with the pawn to h3, so our repertoire uses the simpler pawn move.',
@@ -84,6 +89,7 @@ export default {
     [MAIN]: {
       tag: 'development',
       why: 'The key move of the whole course. The bishop guards the g4 square, so a knight landing there can be captured, and it shields your king on the e-file.',
+      hint: "Black's knight wants to jump to g4 and join the attack on f2. Develop a piece to a quiet square that guards that jump and shields your king.",
       deep: 'Develop with a purpose. Here the bishop is worth more on a quiet square that stops the opponent than on an active square that only looks good.',
       wrong: {
         Bg5: 'The pin is a famous blunder. Black takes on e4 with the knight anyway, and if you capture the queen, the bishop checks on f2 and the other bishop gives checkmate on g4.',
@@ -99,6 +105,7 @@ export default {
     [`${MAIN} h5 c3`]: {
       tag: 'plan',
       why: 'Prepare to play the pawn to d4. That will block the bishop on c5, the piece behind every threat to f2.',
+      hint: "Every threat to f2 runs along the diagonal of Black's bishop. Start building a pawn chain that will shut that diagonal, and keep your king in the middle for now.",
       deep: 'Find the piece that makes the attack work and shut it out. A pawn chain on c3 and d4 does that for good, and it gains time by attacking the bishop.',
       wrong: {
         'O-O': 'Castling walks into the attack. The knight comes to g4, and if you chase it with the h-pawn, the queen lines up on h2 and the h-file opens with checkmate.',
@@ -112,6 +119,7 @@ export default {
     [`${MAIN} h5 c3 Ng4 d4`]: {
       tag: 'center',
       why: 'Shut the door. The bishop no longer reaches f2, so your king can simply take a knight that lands there. If the queen comes to h4, the pawn to g3 chases her away, and if she drops back to f6, the pawn to f3 closes the file and attacks the knight. You have a pawn centre and an extra pawn.',
+      hint: "Two black pieces attack f2 and it looks dangerous, but you prepared the answer last move. Block the bishop's diagonal with a pawn that also attacks the bishop.",
       deep: 'The best defence often gains time as well. This pawn blocks the diagonal and attacks the bishop, so Black must stop attacking and start retreating.',
       wrong: {
         h3: 'The knight ignores it and takes on f2, protected by the bishop. It forks your queen and rook.',
@@ -128,6 +136,7 @@ export default {
     [`${MAIN} Ng4 Bxg4`]: {
       tag: 'material',
       why: 'Take the knight. This is why the bishop went to e2. Black will win the piece back, but the attacker that mattered most is gone.',
+      hint: "Black's knight has jumped in with no pawn to support it, and you developed a piece to guard that very square. Remove the attacker.",
       wrong: {
         h3: 'The knight does not retreat. It takes on f2, protected by the bishop, and forks your queen and rook.',
         f3: 'This blocks nothing. The knight hops to f2 and forks your queen and rook.',
@@ -140,6 +149,7 @@ export default {
     [`${MAIN} Ng4 Bxg4 Qh4 Qf3`]: {
       tag: 'defense',
       why: 'One move answers both threats. Your queen guards f2 and protects the bishop on g4.',
+      hint: 'You face two threats at once: checkmate on f2 and the loss of your loose piece. Look for a single move that answers both.',
       deep: 'When you face two threats, look for a single move that meets both. It usually exists, and finding it is most of what defending well means.',
       wrong: {
         Bf3: 'It saves the bishop and forgets the king. The queen takes on f2, supported by the bishop on c5, and that is checkmate.',
@@ -153,6 +163,7 @@ export default {
     [`${MAIN} Ng4 Bxg4 Qh4 Qf3 Bxg4 Qg3`]: {
       tag: 'plan',
       why: 'Offer the queen trade. Your queen is safe and f2 stays covered. If Black trades, you are a clean pawn up with no danger. If the queen retreats, the attack is over all the same. Develop, castle, and convert.',
+      hint: "Your strongest piece is attacked, and what attacks it is defended. Step aside, keep f2 covered, and offer a trade that ends Black's attack.",
       deep: 'Trading queens is the simplest way to end an attack. Black gave up a pawn for threats against your king, and without queens there are no threats.',
       wrong: {
         Qxg4: 'A blunder. The bishop is protected by the queen on h4, which simply recaptures, and you have lost your queen for a bishop.',

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { Chess } from 'chess.js';
 import { RAW_COURSES } from '../src/content/courses/index.js';
-import { buildCourse, positionKey, TAGS } from '../src/domain/course.js';
+import { buildCourse, positionKey, TAGS, hintLeak } from '../src/domain/course.js';
 
 const only = process.env.COURSE;
 const courses = RAW_COURSES.filter((c) => !only || only.split(',').includes(c.id));
@@ -72,6 +72,20 @@ describe.each(courses.map((c) => [c.id, c]))('course %s', (_id, course) => {
           expect(san).not.toBe(p.san);
           expect(text.length).toBeGreaterThan(20);
         }
+      }
+    }
+  });
+  it('gives every player move a strategy hint that does not give the move away', () => {
+    for (const line of built.built) {
+      for (const p of line.plies) {
+        if (!p.isPlayer) {
+          expect(p.note.hint, `hint on opponent move "${p.key}"`).toBeUndefined();
+          continue;
+        }
+        expect(p.note.hint, `missing hint for "${p.key}"`).toBeTruthy();
+        expect(p.note.hint.length, `short hint for "${p.key}"`).toBeGreaterThan(30);
+        expect(p.note.hint.length, `long hint for "${p.key}"`).toBeLessThan(240);
+        expect(hintLeak(p), `hint for "${p.key}" gives away the move`).toBeNull();
       }
     }
   });
