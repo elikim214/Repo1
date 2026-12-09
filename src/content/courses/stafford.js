@@ -25,6 +25,12 @@ export default {
       moves: `${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+ Kxf2 Qxd1`,
     },
     {
+      id: 'stafford-e5-king-takes',
+      name: 'The e5 Push: the King Takes',
+      goal: 'When the king grabs your bishop on f2, take the queen it just abandoned.',
+      moves: `${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Kxf2 Qxd1`,
+    },
+    {
       id: 'stafford-kingside-raid',
       name: 'The Kingside Raid',
       goal: 'Punish early castling with a knight, a queen and two double checks.',
@@ -178,7 +184,7 @@ export default {
     },
     [`${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2`]: {
       tag: 'defense',
-      why: 'White steps up to e2 to keep the king next to the queen. It does not help.',
+      why: 'White does not take the bishop, because the king is the only defender of the queen on d1 and taking would leave it hanging. Stepping up to e2 keeps the king beside the queen. It does not help.',
     },
     [`${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+`]: {
       tag: 'tactic',
@@ -187,6 +193,16 @@ export default {
       wrong: {
         'Qxd1+': 'Too early. The king takes back, and after your bishop check White blocks with the bishop on e2. You are left a piece down.',
       },
+    },
+    [`${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Kxf2`]: {
+      tag: 'material',
+      why: 'White takes the bishop, the most natural reply. But the king was the only defender of the queen on d1, and the d-file is open. This loses the queen at once.',
+    },
+    [`${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Kxf2 Qxd1`]: {
+      tag: 'material',
+      why: 'Take the queen. The king walked away from the only piece it was guarding. You gave up a knight and a bishop and won a queen, and the white king is stuck in the open.',
+      hint: 'The king has just stepped away from the one piece it was guarding, and the file in front of your strongest piece is open. Collect what was left behind.',
+      deep: 'Before capturing a checking piece with your king, always ask what the king was defending. Here the answer was the queen.',
     },
     [`${P} e5 Ne4 d3 Bc5 dxe4 Bxf2+ Ke2 Bg4+ Kxf2`]: {
       tag: 'material',
