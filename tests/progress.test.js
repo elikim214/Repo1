@@ -65,6 +65,13 @@ describe('unlocking', () => {
     expect(courseUnlocked(s, courses[1], courses)).toBe(true);
   });
 
+  it('an unlock code opens everything, a wrong code does nothing', () => {
+    const wrong = reduce(initialState(), { type: 'CODE_REDEEMED', code: 'opensesame' });
+    expect(courseUnlocked(wrong, courses[1], courses)).toBe(false);
+    const right = reduce(initialState(), { type: 'CODE_REDEEMED', code: '  checkmate ' });
+    expect(courseUnlocked(right, courses[1], courses)).toBe(true);
+  });
+
   it('nextStep walks the campaign', () => {
     let s = initialState();
     expect(nextStep(s, courses)).toMatchObject({ line: { id: 'a1' }, stage: 'learn' });

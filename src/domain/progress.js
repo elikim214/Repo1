@@ -13,6 +13,10 @@ export const DIFFICULTIES = {
   master: { label: 'Aspiring master', blurb: 'Every insight, minimal help, 1 life in tests.', lives: 1, hintAfter: 3, xp: 1.5, deep: true },
 };
 
+/** Codes that open every quest. Checked on the device, so treat them as a convenience, not as security. */
+const UNLOCK_CODES = ['CHECKMATE'];
+export const isUnlockCode = (code) => UNLOCK_CODES.includes(String(code ?? '').trim().toUpperCase());
+
 const BASE_XP = { learn: 20, drill: 35, test: 60, review: 25 };
 const GAUNTLET_XP = 150;
 
@@ -232,6 +236,8 @@ export function reduce(state, event, courses = []) {
       };
       return settle(s, courses, now, hadReviews);
     }
+    case 'CODE_REDEEMED':
+      return isUnlockCode(event.code) ? { ...state, settings: { ...state.settings, unlockAll: true } } : state;
     case 'DIFFICULTY_SET':
       return { ...state, difficulty: event.difficulty };
     case 'SETTINGS_CHANGED':

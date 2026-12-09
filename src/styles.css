@@ -96,6 +96,9 @@ button { font: inherit; color: inherit; }
 .field select, .field input[type='range'] { width: 100%; }
 .field select { background: var(--card-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; }
 input[type='range'] { accent-color: var(--gold); }
+.code-row { display: flex; gap: 8px; }
+.code-row input { flex: 1; min-width: 0; background: var(--card-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; text-transform: uppercase; letter-spacing: 0.08em; }
+.error { color: var(--red); }
 .confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .onboarding { max-width: 520px; margin: 0 auto; text-align: center; padding-top: 6vh; }

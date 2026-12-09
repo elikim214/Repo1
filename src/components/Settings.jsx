@@ -1,11 +1,21 @@
 import { useEffect, useState } from 'react';
-import { DIFFICULTIES } from '../domain/progress.js';
+import { DIFFICULTIES, isUnlockCode } from '../domain/progress.js';
 import { listVoices, speak, speechSupported } from '../domain/speech.js';
 
 export default function Settings({ state, dispatch }) {
   const { settings } = state;
   const [voices, setVoices] = useState(() => listVoices());
   const [confirming, setConfirming] = useState(false);
+  const [code, setCode] = useState('');
+  const [codeError, setCodeError] = useState(false);
+  const redeem = (e) => {
+    e.preventDefault();
+    if (isUnlockCode(code)) {
+      dispatch({ type: 'CODE_REDEEMED', code });
+      setCode('');
+      setCodeError(false);
+    } else setCodeError(true);
+  };
   const set = (patch) => dispatch({ type: 'SETTINGS_CHANGED', settings: patch });
 
   useEffect(() => {
@@ -79,10 +89,27 @@ export default function Settings({ state, dispatch }) {
 
       <h3 className="section-title">Progress</h3>
       <div className="card form">
-        <label className="toggle">
-          <input type="checkbox" checked={settings.unlockAll} onChange={(e) => set({ unlockAll: e.target.checked })} />
-          Unlock every course (skip the quest order)
-        </label>
+        {settings.unlockAll ? (
+          <div className="confirm">
+            <span><strong>All quests unlocked.</strong> Courses can be played in any order.</span>
+            <button className="btn small" onClick={() => set({ unlockAll: false })}>Lock again</button>
+          </div>
+        ) : (
+          <form className="field" onSubmit={redeem}>
+            <label htmlFor="unlock-code">Unlock code</label>
+            <div className="code-row">
+              <input
+                id="unlock-code" type="text" value={code} autoComplete="off" autoCapitalize="characters"
+                spellCheck="false" placeholder="Enter code"
+                onChange={(e) => { setCode(e.target.value); setCodeError(false); }}
+              />
+              <button className="btn" type="submit" disabled={!code.trim()}>Unlock</button>
+            </div>
+            <span className={codeError ? 'small error' : 'muted small'} role={codeError ? 'alert' : undefined}>
+              {codeError ? 'That code is not valid.' : 'A code opens every quest without mastering the earlier ones.'}
+            </span>
+          </form>
+        )}
         {confirming ? (
           <div className="confirm">
             <span>Erase all XP, stars and achievements?</span>
