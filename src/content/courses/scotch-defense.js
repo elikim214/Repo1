@@ -42,6 +42,7 @@ export default {
     },
     'e4 e5': {
       tag: 'center',
+      hint: "White has taken space in the centre. Take an equal share with a pawn of your own and stop White's pawn from marching on.",
       why: "Take your share of the centre. The pawn controls d4 and f4 and stops White's pawn from advancing.",
     },
     'e4 e5 Nf3': {
@@ -50,6 +51,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6': {
       tag: 'defense',
+      hint: 'White is attacking your centre pawn. Defend it with a developing move, not with a pawn move that would loosen your king.',
       why: 'Defend the pawn with a developing move. The knight also watches d4, the square White wants to use.',
       wrong: {
         f6: 'It guards the pawn but opens the diagonal to your king. White can sacrifice the knight on e5 and follow with a queen check on h5.',
@@ -61,6 +63,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4': {
       tag: 'material',
+      hint: 'Your centre pawn is attacked twice and is awkward to defend. Do not prop it up. Remove the attacker and make White spend time winning the pawn back.',
       why: "Take the pawn. You remove White's attacker and make White spend a move winning the pawn back.",
       deep: 'When a centre pawn is attacked and cannot be held comfortably, capturing is usually better than defending. You give up the centre, but you gain time.',
       wrong: {
@@ -73,6 +76,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5': {
       tag: 'development',
+      hint: "White's knight sits in the centre, defended only by the queen. Develop a kingside piece so that it is attacked a second time.",
       why: 'Develop the bishop with a threat. The knight on d4 is now attacked twice, so White must deal with it immediately.',
       deep: 'The best developing moves carry a threat. The opponent has to react, and you get your next move for free.',
       alt: {
@@ -90,6 +94,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6': {
       tag: 'tactic',
+      hint: "Do not recapture automatically. White's f2 pawn is guarded only by the king. Can you make a mating threat that also attacks the piece you want to win back?",
       why: 'Do not recapture yet. The queen threatens checkmate on f2, and she also attacks the knight on c6, so you will win it back next move.',
       deep: 'This is an in-between move. Before making an automatic recapture, look for a check or a threat that the opponent must answer first.',
       wrong: {
@@ -102,6 +107,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6': {
       tag: 'development',
+      hint: 'The mate threat has been parried, so now collect the piece White left in your camp. Recapture in the way that opens lines for your undeveloped pieces.',
       why: 'Now take the knight. Capturing with the d-pawn opens the diagonal for your light-squared bishop and the d-file for a rook, aimed at the white queen.',
       deep: 'The usual rule is to capture toward the centre. Break it when the other capture gives your pieces open lines and a lead in development.',
       alt: {
@@ -117,6 +123,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6 Qf6 Qd2 dxc6 Nc3 Be6': {
       tag: 'development',
+      hint: "Your queenside pieces are still at home and the d-file points at White's queen. Develop so your king can go to the queenside and a rook lands on that file.",
       why: 'Develop the bishop and clear the way to castle queenside. Your rook will land on the d-file facing the white queen, and the knight comes to e7. You are ahead in development with the bishop pair.',
     },
 
@@ -127,6 +134,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6': {
       tag: 'attack',
+      hint: "White threatens to trade on c6 and uncover an attack on your bishop. Add a third attacker to White's central knight so that the trade no longer works.",
       why: 'Add a third attacker to the d4 knight. The queen also answers the threat: if White trades knights on c6, you take the bishop on e3 first.',
       wrong: {
         Nf6: 'It walks into the trap. White trades knights on c6 and then takes your undefended bishop on c5, winning a piece.',
@@ -139,6 +147,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7': {
       tag: 'development',
+      hint: 'Your kingside is not finished, so your king cannot get safe yet. Bring out the last minor piece without blocking your queen, and keep the d-pawn push in mind.',
       why: 'Develop the last knight. On e7 it does not block your queen, it backs up the knight on c6, and it supports a later push of the d-pawn.',
       wrong: {
         Nxd4: "It gives White a perfect centre. The c-pawn recaptures and attacks your bishop, and White has pawns on d4 and e4 with gain of time.",
@@ -150,6 +159,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5': {
       tag: 'tempo',
+      hint: "White's bishop on c4 is active, but nothing stops you from attacking it. Hit it with a piece to gain time, and keep an eye on the g4 square.",
       why: 'Attack the bishop with your knight. It must move again, and your knight now looks at g4, where it could trade off the bishop on e3.',
       alt: {
         'O-O': 'Castling is fine too and often leads to similar positions. We play the knight move because it gains time on the bishop.',
@@ -161,6 +171,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6': {
       tag: 'attack',
+      hint: "White's pawns on e4 and g2 are both tender. Find a move that attacks the two of them at once and gets off the f-file before White's f-pawn advances.",
       why: 'Move the queen to attack two pawns, e4 and g2. White cannot hold both in comfort, and your queen gets off the f-file before the f-pawn advances.',
       deep: 'A double attack does not have to win material to be useful. Forcing the opponent to choose often gets you a concession.',
     },
@@ -170,6 +181,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 Ne5 Be2 Qg6 O-O d6': {
       tag: 'plan',
+      hint: "White's e4 pawn is bait while your king is still in the middle. Ignore it. A quiet pawn move can protect two of your pieces and free your last bishop.",
       why: 'Leave the bait alone. The pawn move protects your bishop on c5 and your knight on e5 and frees the light-squared bishop. Castle next. You have a solid position with active pieces and lasting pressure on e4.',
       deep: 'Finish your development before you cash in. A pawn that is weak now will usually still be weak after you have castled.',
       wrong: {
@@ -184,6 +196,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6': {
       tag: 'development',
+      hint: 'One of your pieces is attacked and has to move. Retreat it, but keep it on the same diagonal, still aiming at f2.',
       why: 'Step back one square and stay on the same diagonal. The bishop still aims at f2, and a later trade on b6 would open the a-file for your rook.',
       alt: {
         'Bb4+': 'A known alternative that provokes the c-pawn forward before retreating. Our repertoire keeps the bishop on the long diagonal.',
@@ -195,6 +208,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6': {
       tag: 'center',
+      hint: "Your light-squared bishop is shut in, and White's e-pawn could advance and disturb your pieces. One modest pawn move solves both problems.",
       why: "Open the diagonal for your light-squared bishop and take control of e5, so White's e-pawn cannot advance and disturb your pieces.",
       alt: {
         Nf6: 'Also a main move. We set up with the pawn on d6 and the knight on e7, which avoids a pin from the bishop on g5.',
@@ -206,6 +220,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6 Qe2 Nge7': {
       tag: 'development',
+      hint: "Your last kingside piece must come out, but the natural square invites a pin from White's bishop. Choose the square where it cannot be pinned.",
       why: 'Develop the knight to e7. It cannot be pinned there, it covers d5, and it leaves your f-pawn free to advance later.',
       deep: 'Choose a square for a piece by asking what the opponent can do to it there. A slightly modest square with no drawbacks often beats the natural one.',
       wrong: {
@@ -218,6 +233,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nb3 Bb6 Nc3 d6 Qe2 Nge7 Be3 O-O': {
       tag: 'king-safety',
+      hint: 'White is about to send the king to the queenside. Your king is still in the middle with nothing in its way. Get it safe first.',
       why: 'Castle. Your king is safe and your rook supports a push of the f-pawn against e4. If White takes on b6, recapture with the a-pawn and use the open a-file against a king castled queenside.',
       wrong: {
         Bxe3: "It brings White's queen to a better square for free. Let White make the trade, so that your a-pawn recaptures and opens a file for your rook.",
@@ -231,6 +247,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6': {
       tag: 'development',
+      hint: "White has left the d4 pawn alone and is playing for speed. Develop with a counter-attack on White's e4 pawn, so White has no time for quiet moves.",
       why: 'Develop and counter-attack. The knight hits the e4 pawn, so White has no time to calmly win back d4 and castle.',
       alt: {
         Bc5: 'Sound, but it lets White choose between several sharp gambit lines. The knight move puts the question to White first.',
@@ -245,6 +262,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5': {
       tag: 'center',
+      hint: "Your knight is attacked, but White's bishop on c4 is not protected either. Do not retreat. Answer with a counter-threat in the centre.",
       why: "Do not move the knight. Strike back with the d-pawn and attack White's bishop. Now both sides have a piece hanging, and you have claimed the centre.",
       deep: 'The best answer to a threat is often a counter-threat of equal size. It keeps your pieces where they are and gains you a move.',
       alt: {
@@ -257,6 +275,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4': {
       tag: 'center',
+      hint: 'The piece White attacked a move ago is still hanging. Move it now, to a central outpost that your d-pawn protects.',
       why: 'Now move the knight, and to the best square on the board. On e4 it is protected by the d5 pawn and looks into the white position.',
       wrong: {
         Bd7: 'It breaks the pin but forgets the other knight. White simply takes it on f6 with the pawn.',
@@ -268,6 +287,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7': {
       tag: 'defense',
+      hint: 'Your pinned knight on c6 is now attacked twice. Find a developing move that defends it and breaks the pin at the same time.',
       why: 'Defend the knight and break the pin in one move. Your knight on c6 cannot take on d4 while it is pinned, so it needs support.',
       alt: {
         Bc5: 'A sharp alternative that counter-attacks d4 at once. It is good but needs exact knowledge. The bishop to d7 is the safe choice.',
@@ -282,6 +302,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6': {
       tag: 'structure',
+      hint: 'You must recapture. One way keeps both of your bishops and supports your centre pawn. The other lets White trade one off. Doubled pawns are a fair price.',
       why: 'Recapture with the pawn and keep both bishops. The c6 pawn supports d5, and the c-pawns can later advance to chase the knight.',
       deep: 'Doubled pawns are a fair price for the bishop pair in an open position, especially when the pawns guard central squares.',
       wrong: {
@@ -294,6 +315,7 @@ export default {
     },
     'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 Bd7 Bxc6 bxc6 O-O Bc5': {
       tag: 'development',
+      hint: "Your kingside is the last part of your army still at home. Develop to the most active diagonal, pressing on White's knight in the centre.",
       why: 'Develop the bishop to its most active square, pressing on the d4 knight. Castle next. If the f-pawn attacks your knight, retreat it to g5. You have the bishop pair and a strong centre.',
       alt: {
         Be7: 'A solid alternative that keeps the g5 square covered. We prefer the active square because it puts pressure on d4.',
