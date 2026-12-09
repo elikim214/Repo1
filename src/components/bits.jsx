@@ -42,6 +42,7 @@ export const STAGE_LABEL = {
   test: 'Test',
   review: 'Review',
   gauntlet: 'Gauntlet',
+  blitz: 'Blitz',
 };
 export const STAGE_BLURB = {
   learn: 'Guided: arrows and voice show every move and why.',

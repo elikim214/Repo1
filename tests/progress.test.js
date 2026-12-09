@@ -141,6 +141,16 @@ describe('streaks, quests and achievements', () => {
     expect(s.achievements.crown).toBeTruthy();
   });
 
+  it('blitz records the best time left and grants the achievement', () => {
+    let s = reduce(initialState(), { type: 'BLITZ_WON', courseId: 'a', timeLeft: 12000, now: T0 }, courses);
+    expect(s.blitz.a.best).toBe(12000);
+    expect(s.achievements.lightning).toBeTruthy();
+    const xp1 = s.xp;
+    s = reduce(s, { type: 'BLITZ_WON', courseId: 'a', timeLeft: 5000, now: T0 }, courses);
+    expect(s.blitz.a.best).toBe(12000);
+    expect(s.xp - xp1).toBeLessThan(xp1);
+  });
+
   it('reset keeps settings but clears progress', () => {
     let s = reduce(initialState(), { type: 'SETTINGS_CHANGED', settings: { voice: false } });
     s = reduce(master(s, 'a1'), { type: 'RESET' });

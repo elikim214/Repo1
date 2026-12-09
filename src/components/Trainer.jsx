@@ -14,53 +14,64 @@ const QUEST_TEXT = {
 export default function Trainer({ session, state, dispatch, nav }) {
   const { mode, queue } = session;
   const diff = DIFFICULTIES[state.difficulty];
-  const isQueue = mode === 'review' || mode === 'gauntlet';
+  const isRun = mode === 'gauntlet' || mode === 'blitz'; // one continuous run over every line
+  const isQueue = mode === 'review' || isRun;
   const [qi, setQi] = useState(0);
   const [attemptNo, setAttemptNo] = useState(0);
   const [carryLives, setCarryLives] = useState(mode === 'gauntlet' ? Math.max(diff.lives, 2) + 1 : diff.lives);
   const [progress, setProgress] = useState({ ply: 0, total: 1, lives: carryLives });
+  const clockTotal = useMemo(() => {
+    if (mode !== 'blitz') return 0;
+    const moves = queue.reduce((n, q) => n + lineById(q.courseId, q.lineId).plies.filter((p) => p.isPlayer).length, 0);
+    return moves * diff.blitzSeconds * 1000;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [carryClock, setCarryClock] = useState(clockTotal);
   const [result, setResult] = useState(null);
   const [tally, setTally] = useState({ xp: 0, passed: 0, failed: 0 });
 
   const item = queue[qi];
   const line = lineById(item.courseId, item.lineId);
   const course = courseById(item.courseId);
-  const usesLives = mode !== 'learn' && mode !== 'drill';
+  const usesLives = mode === 'test' || mode === 'review' || mode === 'gauntlet';
   const voice = { enabled: state.settings.voice, rate: state.settings.rate, voiceURI: state.settings.voiceURI };
   const isLast = qi === queue.length - 1;
 
-  function finish({ won, mistakes, lives, missed }) {
+  function finish({ won, mistakes, lives, missed, clock = 0, timeout = false }) {
     let rewards = { xp: 0, achievements: [], quests: [], levelUp: null };
-    if (mode === 'gauntlet') {
+    if (isRun) {
       if (won && !isLast) {
         setCarryLives(lives);
+        setCarryClock(clock);
         setQi(qi + 1);
         setAttemptNo(attemptNo + 1);
         playSfx('correct', state.settings.sfx);
         return;
       }
-      if (won) rewards = dispatch({ type: 'GAUNTLET_WON', courseId: session.courseId });
+      if (won) rewards = dispatch(mode === 'blitz' ? { type: 'BLITZ_WON', courseId: session.courseId, timeLeft: clock } : { type: 'GAUNTLET_WON', courseId: session.courseId });
     } else if (won) {
       rewards = dispatch({ type: 'STAGE_PASSED', lineId: line.id, stage: mode, mistakes });
     } else {
       dispatch({ type: 'STAGE_FAILED', lineId: line.id, stage: mode, mistakes });
     }
     playSfx(won ? 'win' : 'lose', state.settings.sfx);
-    speak(won ? (mistakes === 0 && mode !== 'learn' ? 'Flawless. Line complete.' : 'Line complete. Well played.') : 'Out of lives. Let us look at that one again.', voice);
+    const said = won
+      ? mode === 'blitz' ? 'You beat the clock.' : mistakes === 0 && mode !== 'learn' ? 'Flawless. Line complete.' : 'Line complete. Well played.'
+      : timeout ? 'Out of time.' : 'Out of lives. Let us look at that one again.';
+    speak(said, voice);
     setTally((t) => ({ xp: t.xp + rewards.xp, passed: t.passed + (won ? 1 : 0), failed: t.failed + (won ? 0 : 1) }));
-    setResult({ won, mistakes, rewards, missed });
+    setResult({ won, mistakes, rewards, missed, clock, timeout });
   }
 
   const after = useMemo(() => {
     if (!result) return null;
     const single = { courseId: course.id, lineId: line.id };
-    const retry = () => { setResult(null); setCarryLives(mode === 'gauntlet' ? Math.max(diff.lives, 2) + 1 : diff.lives); setQi(mode === 'gauntlet' ? 0 : qi); setAttemptNo(attemptNo + 1); };
+    const retry = () => { setResult(null); setCarryLives(mode === 'gauntlet' ? Math.max(diff.lives, 2) + 1 : diff.lives); setCarryClock(clockTotal); setQi(isRun ? 0 : qi); setAttemptNo(attemptNo + 1); };
     const toCourse = { label: 'Back to course', run: () => nav.go({ name: 'course', courseId: course.id }) };
     if (!result.won) {
       if (mode === 'review' && !isLast) return [{ label: 'Next review', primary: true, run: () => { setResult(null); setQi(qi + 1); setAttemptNo(attemptNo + 1); } }, toCourse];
       return [
         { label: 'Try again', primary: true, run: retry },
-        mode !== 'gauntlet' && { label: 'Practise in drill', run: () => nav.startSession({ mode: 'drill', queue: [single] }) },
+        !isRun && { label: 'Practise in drill', run: () => nav.startSession({ mode: 'drill', queue: [single] }) },
         toCourse,
       ].filter(Boolean);
     }
@@ -79,7 +90,9 @@ export default function Trainer({ session, state, dispatch, nav }) {
     return [{ label: 'Back to quests', primary: true, run: () => nav.go({ name: 'home' }) }, toCourse];
   }, [result]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const hideName = mode === 'gauntlet' && !result;
+  const hideName = isRun && !result;
+  const secs = Math.max(0, Math.ceil((progress.clock ?? carryClock) / 1000));
+  const mmss = (t) => `${Math.floor(t / 1000 / 60)}:${String(Math.floor(t / 1000) % 60).padStart(2, '0')}`;
   const lp = levelProgress(state.xp);
 
   return (
@@ -93,6 +106,7 @@ export default function Trainer({ session, state, dispatch, nav }) {
           </div>
           <strong>{hideName ? 'Which line will it be?' : line.name}</strong>
         </div>
+        {mode !== 'blitz' && (
         <div className="voice-controls">
           {state.settings.voice && (
             <button className="btn small" onClick={stopSpeaking} title="Stop the coach talking and carry on">
@@ -111,6 +125,12 @@ export default function Trainer({ session, state, dispatch, nav }) {
             <span aria-hidden="true">{state.settings.voice ? '🔊' : '🔇'}</span>
           </button>
         </div>
+        )}
+        {mode === 'blitz' && (
+          <div className={secs <= 10 ? 'clock low' : 'clock'} role="timer" aria-label={`${secs} seconds left`}>
+            {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}
+          </div>
+        )}
         {usesLives && (
           <div className="lives" aria-label={`${progress.lives} lives left`}>
             {'♥'.repeat(Math.max(0, progress.lives))}
@@ -128,6 +148,7 @@ export default function Trainer({ session, state, dispatch, nav }) {
         diff={diff}
         settings={state.settings}
         livesStart={carryLives}
+        clockStart={carryClock}
         onFinish={finish}
         onProgress={setProgress}
       />
@@ -135,14 +156,17 @@ export default function Trainer({ session, state, dispatch, nav }) {
       {result && (
         <div className="overlay" role="dialog" aria-modal="true">
           <div className="result card">
-            <div className="result-mark" aria-hidden="true">{result.won ? (mode === 'gauntlet' ? '👑' : '★') : '♟'}</div>
+            <div className="result-mark" aria-hidden="true">{result.won ? (mode === 'gauntlet' ? '👑' : mode === 'blitz' ? '⚡' : '★') : result.timeout ? '⏱' : '♟'}</div>
             <h2>
               {result.won
-                ? mode === 'gauntlet' ? 'Gauntlet won' : result.mistakes === 0 && mode !== 'learn' ? 'Flawless' : `${STAGE_LABEL[mode]} complete`
-                : 'Out of lives'}
+                ? mode === 'gauntlet' ? 'Gauntlet won' : mode === 'blitz' ? 'You beat the clock' : result.mistakes === 0 && mode !== 'learn' ? 'Flawless' : `${STAGE_LABEL[mode]} complete`
+                : result.timeout ? 'Out of time' : 'Out of lives'}
             </h2>
-            <p className="muted">{mode === 'gauntlet' ? course.title : line.name}</p>
-            {mode !== 'gauntlet' && <Stars count={lineStars(state, line.id)} size="lg" />}
+            <p className="muted">{isRun ? course.title : line.name}</p>
+            {mode === 'blitz' && result.won && (
+              <p><strong>{mmss(result.clock)}</strong> left on the clock · best {mmss(state.blitz[course.id]?.best ?? result.clock)}</p>
+            )}
+            {!isRun && <Stars count={lineStars(state, line.id)} size="lg" />}
             {result.won ? (
               <>
                 <div className="xp-gain">+{result.rewards.xp} XP</div>

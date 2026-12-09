@@ -125,6 +125,8 @@ input[type='range'] { accent-color: var(--gold); }
 .trainer-title strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .voice-controls { display: flex; gap: 6px; flex: none; }
 .idea { font-size: 1.02rem; }
+.clock { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-weight: 700; font-size: 1.25rem; background: var(--card-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-variant-numeric: tabular-nums; }
+.clock.low { color: var(--red); border-color: var(--red); }
 .lives { color: var(--red); font-size: 1.3rem; letter-spacing: 2px; white-space: nowrap; }
 .lives .lost { color: #4a3f37; }
 .trainer-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }

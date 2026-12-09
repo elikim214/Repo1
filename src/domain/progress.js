@@ -8,9 +8,9 @@ export const STAGES = ['learn', 'drill', 'test'];
 export const SRS_STEPS = [1, 3, 7, 14, 30, 60];
 
 export const DIFFICULTIES = {
-  beginner: { label: 'Beginner', blurb: 'Full explanations, hints offered after one slip, 3 lives in tests.', lives: 3, hintAfter: 1, xp: 1, deep: false },
-  club: { label: 'Club player', blurb: "Adds master's insights. Fewer hints, 2 lives in tests.", lives: 2, hintAfter: 2, xp: 1.25, deep: true },
-  master: { label: 'Aspiring master', blurb: 'Every insight, minimal help, 1 life in tests.', lives: 1, hintAfter: 3, xp: 1.5, deep: true },
+  beginner: { label: 'Beginner', blurb: 'Full explanations, hints offered after one slip, 3 lives in tests.', lives: 3, hintAfter: 1, xp: 1, deep: false, blitzSeconds: 8 },
+  club: { label: 'Club player', blurb: "Adds master's insights. Fewer hints, 2 lives in tests.", lives: 2, hintAfter: 2, xp: 1.25, deep: true, blitzSeconds: 5 },
+  master: { label: 'Aspiring master', blurb: 'Every insight, minimal help, 1 life in tests.', lives: 1, hintAfter: 3, xp: 1.5, deep: true, blitzSeconds: 3 },
 };
 
 /** Codes that open every quest. Checked on the device, so treat them as a convenience, not as security. */
@@ -19,6 +19,7 @@ export const isUnlockCode = (code) => UNLOCK_CODES.includes(String(code ?? '').t
 
 const BASE_XP = { learn: 20, drill: 35, test: 60, review: 25 };
 const GAUNTLET_XP = 150;
+const BLITZ_XP = 200;
 
 export const initialState = () => ({
   v: 1,
@@ -28,10 +29,11 @@ export const initialState = () => ({
   settings: { voice: true, sfx: true, rate: 1, voiceURI: null, unlockAll: false },
   lines: {},
   crowns: {},
+  blitz: {},
   streak: { count: 0, lastDay: null },
   daily: { day: null, xp: 0, stages: 0, flawless: 0, reviews: 0, done: [] },
   achievements: {},
-  stats: { stages: 0, flawless: 0, reviews: 0, mistakes: 0, gauntlets: 0, questsDone: 0 },
+  stats: { stages: 0, flawless: 0, reviews: 0, mistakes: 0, gauntlets: 0, blitzes: 0, questsDone: 0 },
 });
 
 export const dayOf = (now) => {
@@ -132,6 +134,8 @@ export const ACHIEVEMENTS = [
   { id: 'streak-30', icon: '🌋', name: 'Unstoppable', text: 'Train thirty days in a row.', test: (s) => s.streak.count >= 30 },
   { id: 'reviewer', icon: '🔁', name: 'It Sticks', text: 'Pass ten spaced reviews.', test: (s) => s.stats.reviews >= 10 },
   { id: 'crown', icon: '👑', name: 'Gauntlet Champion', text: 'Win a gauntlet.', test: (s) => Object.keys(s.crowns).length >= 1 },
+  { id: 'lightning', icon: '⚡', name: 'Lightning', text: 'Beat the clock in a blitz finale.', test: (s) => Object.keys(s.blitz).length >= 1 },
+  { id: 'storm', icon: '🌩️', name: 'Storm', text: 'Beat the clock in five courses.', test: (s) => Object.keys(s.blitz).length >= 5 },
   { id: 'quester', icon: '📜', name: 'Quester', text: 'Complete ten daily quests.', test: (s) => s.stats.questsDone >= 10 },
   { id: 'knighted', icon: '♞', name: 'Knighted', text: 'Reach the rank of Knight.', test: (s) => levelFromXp(s.xp) >= 3 },
   { id: 'royalty', icon: '♚', name: 'Royalty', text: 'Reach the rank of Queen.', test: (s) => levelFromXp(s.xp) >= 13 },
@@ -233,6 +237,20 @@ export function reduce(state, event, courses = []) {
         crowns: { ...s.crowns, [event.courseId]: true },
         daily: { ...s.daily, xp: s.daily.xp + xp },
         stats: { ...s.stats, gauntlets: s.stats.gauntlets + 1 },
+      };
+      return settle(s, courses, now, hadReviews);
+    }
+    case 'BLITZ_WON': {
+      const hadReviews = dueReviews(state, courses, now).length > 0;
+      let s = touchDay(state, now);
+      const prev = s.blitz[event.courseId];
+      const xp = Math.round(BLITZ_XP * DIFFICULTIES[s.difficulty].xp * (prev ? 0.3 : 1));
+      s = {
+        ...s,
+        xp: s.xp + xp,
+        blitz: { ...s.blitz, [event.courseId]: { best: Math.max(prev?.best ?? 0, event.timeLeft ?? 0) } },
+        daily: { ...s.daily, xp: s.daily.xp + xp },
+        stats: { ...s.stats, blitzes: s.stats.blitzes + 1 },
       };
       return settle(s, courses, now, hadReviews);
     }

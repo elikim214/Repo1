@@ -41,11 +41,15 @@ function MoveCard({ ply, who, showDeep, dim }) {
 
 /**
  * Plays one line. `mode` is learn (guided), drill (hints on mistakes), or a
- * memory mode with lives (test / review / gauntlet).
+ * memory mode with lives (test / review / gauntlet), or blitz (against the clock).
  */
-export default function LineRunner({ line, course, mode, diff, settings, livesStart, onFinish, onProgress }) {
+export const BLITZ_PENALTY_MS = 5000;
+
+export default function LineRunner({ line, course, mode, diff, settings, livesStart, clockStart = 0, onFinish, onProgress }) {
   const { plies } = line;
-  const usesLives = mode !== 'learn' && mode !== 'drill';
+  const blitz = mode === 'blitz';
+  const usesLives = mode === 'test' || mode === 'review' || mode === 'gauntlet';
+  const talk = settings.voice && !blitz; // no time for speeches against the clock
   const [ply, setPly] = useState(0);
   const [mistakes, setMistakes] = useState(0);
   const [wrongHere, setWrongHere] = useState(0);
@@ -54,6 +58,9 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
   const [feedback, setFeedback] = useState(null);
   const [selected, setSelected] = useState(null);
   const [over, setOver] = useState(false);
+  const [clock, setClock] = useState(clockStart);
+  const clockRef = useRef(clockStart);
+  clockRef.current = clock;
   const finished = useRef(false);
 
   const current = plies[ply];
@@ -62,12 +69,12 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
   const fen = ply === 0 ? plies[0].fenBefore : last.fenAfter;
   const opponent = course.side === 'white' ? 'Black' : 'White';
   const myTurn = !!current?.isPlayer && !over;
-  const voice = { enabled: settings.voice, rate: settings.rate, voiceURI: settings.voiceURI };
+  const voice = { enabled: talk, rate: settings.rate, voiceURI: settings.voiceURI };
 
   // Hint ladder: 1 = the idea, 2 = which piece, 3 = the move. Mistakes in a drill climb it automatically.
   const autoLevel = mode === 'drill' ? Math.max(0, Math.min(3, wrongHere - (diff.hintAfter - 1))) : 0;
   const level = Math.max(hintLevel, autoLevel);
-  const revealed = mode === 'learn' || level >= 3 || (usesLives && wrongHere >= 2);
+  const revealed = mode === 'learn' || level >= 3 || ((usesLives || blitz) && wrongHere >= 2);
   const showPiece = revealed || level >= 2;
   const showIdea = myTurn && !revealed && level >= 1;
   const idea = current?.isPlayer ? current.note.hint ?? TAG_HINTS[current.note.tag] : null;
@@ -76,7 +83,21 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
     if (showIdea) speak(`Hint. ${idea}`, voice);
   }, [showIdea, ply]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { onProgress?.({ ply, total: plies.length, lives }); }, [ply, lives]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onProgress?.({ ply, total: plies.length, lives, clock }); }, [ply, lives, clock]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Blitz: the clock only runs while it is the player's turn, like a chess clock.
+  useEffect(() => {
+    if (!blitz || !myTurn) return undefined;
+    const t = setInterval(() => setClock((c) => c - 100), 100);
+    return () => clearInterval(t);
+  }, [blitz, myTurn]);
+
+  useEffect(() => {
+    if (!blitz || clock > 0 || finished.current) return;
+    finished.current = true;
+    setOver(true);
+    onFinish({ won: false, mistakes, lives, clock: 0, missed: current, timeout: true });
+  }, [clock]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Opponent replies, or the line ends.
   useEffect(() => {
@@ -85,8 +106,8 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
       return afterSpeech(() => {
         if (finished.current) return;
         finished.current = true;
-        onFinish({ won: true, mistakes, lives });
-      }, { min: 900, max: 9000, voice: settings.voice });
+        onFinish({ won: true, mistakes, lives, clock: clockRef.current });
+      }, { min: blitz ? 350 : 900, max: 9000, voice: talk });
     }
     if (current.isPlayer) {
       if (mode === 'learn') speak(`Your move. ${sanToWords(current.san)}. ${current.note.why}`, voice);
@@ -96,7 +117,7 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
       playSfx(current.captured ? 'capture' : 'move', settings.sfx);
       speak(`${opponent} plays ${sanToWords(current.san)}. ${current.note.why}`, voice);
       setPly((p) => p + 1);
-    }, { min: ply === 0 ? 700 : 900, max: 14000, voice: settings.voice });
+    }, { min: blitz ? 350 : ply === 0 ? 700 : 900, max: 14000, voice: talk });
   }, [ply, over]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => stopSpeaking(), []);
@@ -136,6 +157,7 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
     speak(text, { ...voice, interrupt: true });
     setMistakes(mistakes + 1);
     setWrongHere(wrongHere + 1);
+    if (blitz) setClock((c) => c - BLITZ_PENALTY_MS);
     if (usesLives) {
       const left = lives - 1;
       setLives(left);
@@ -245,7 +267,7 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
             {showIdea ? (
               <p className="idea"><strong>The idea.</strong> {idea}</p>
             ) : (
-              <p>{mode === 'drill' ? 'Play the move you learned. Ask for a hint if you are stuck.' : 'Play it from memory. No hints here.'}</p>
+              <p>{mode === 'drill' ? 'Play the move you learned. Ask for a hint if you are stuck.' : blitz ? 'The clock is running. A wrong move costs five seconds.' : 'Play it from memory. No hints here.'}</p>
             )}
             {showPiece && <p className="muted small">The piece to move is highlighted on the board.</p>}
             {mode === 'drill' && (
@@ -270,7 +292,7 @@ export default function LineRunner({ line, course, mode, diff, settings, livesSt
         {prev && mode !== 'learn' && (
           <MoveCard ply={prev} who={prev.isPlayer ? 'You played' : `${cap(opponent)} played`} showDeep={false} dim />
         )}
-        {!last && (
+        {!last && mode !== 'gauntlet' && !blitz && (
           <div className="coach-card dim"><p>{line.goal}</p></div>
         )}
       </div>

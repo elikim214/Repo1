@@ -14,6 +14,7 @@ export default function Trophies({ state }) {
     ['Flawless runs', state.stats.flawless],
     ['Reviews passed', state.stats.reviews],
     ['Crowns', Object.keys(state.crowns).length],
+    ['Blitz finales beaten', Object.keys(state.blitz).length],
     ['Day streak', state.streak.count],
   ];
   return (
