@@ -135,6 +135,7 @@ export const ACHIEVEMENTS = [
   { id: 'italian-job', icon: '♗', name: 'The Italian Job', text: 'Master the Italian Game.', test: (s, c) => completeById(s, c, 'italian') },
   { id: 'trickster', icon: '🃏', name: 'Trickster', text: 'Master the Stafford Gambit.', test: (s, c) => completeById(s, c, 'stafford') },
   { id: 'romantic', icon: '⚔️', name: 'Romantic', text: "Master the King's Gambit.", test: (s, c) => completeById(s, c, 'kings-gambit') },
+  { id: 'viking', icon: '🪓', name: 'Viking', text: 'Master the Scandinavian Defence.', test: (s, c) => completeById(s, c, 'scandinavian') },
   { id: 'shield', icon: '🛡️', name: 'Shield Wall', text: 'Master any defence course.', test: (s, c) => c.some((x) => x.side === 'black' && courseComplete(s, x)) },
   { id: 'both-sides', icon: '☯️', name: 'Both Sides of the Board', text: 'Master a course as White and one as Black.', test: (s, c) => ['white', 'black'].every((side) => c.some((x) => x.side === side && courseComplete(s, x))) },
   { id: 'flawless', icon: '✨', name: 'Flawless', text: 'Finish a drill or test without a mistake.', test: (s) => s.stats.flawless >= 1 },

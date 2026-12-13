@@ -10,6 +10,7 @@ const ORDER = [
   'stafford', 'stafford-defense',
   'kings-gambit', 'kings-gambit-defense',
   'sicilian', 'sicilian-defense',
+  'scandinavian', 'scandinavian-defense',
 ];
 
 const raw = Object.entries(modules)
