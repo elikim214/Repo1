@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react';
 import { DIFFICULTIES, isUnlockCode } from '../domain/progress.js';
 import { listVoices, speak, speechSupported } from '../domain/speech.js';
 
-export default function Settings({ state, dispatch }) {
+const SYNC_TEXT = {
+  checking: ['Checking for saved progress…', 'muted'],
+  synced: ['Saved to your Claude account. Your progress follows you between visits and devices.', 'ok'],
+  local: ['Saved on this device only, in this browser.', 'muted'],
+  error: ['Could not reach your saved progress just now. Playing from this device; it will not be overwritten.', 'error'],
+};
+
+export default function Settings({ state, dispatch, sync = 'local' }) {
   const { settings } = state;
   const [voices, setVoices] = useState(() => listVoices());
   const [confirming, setConfirming] = useState(false);
@@ -119,7 +126,7 @@ export default function Settings({ state, dispatch }) {
         ) : (
           <button className="btn" onClick={() => setConfirming(true)}>Reset progress</button>
         )}
-        <p className="muted small">Progress is saved on this device only.</p>
+        <p className={`small ${SYNC_TEXT[sync][1]}`} role="status">{SYNC_TEXT[sync][0]}</p>
       </div>
     </main>
   );
